@@ -1,0 +1,202 @@
+@font-face {
+  font-family: "clock";
+  src: url(/alarm\ clock.ttf);
+}
+
+:root{
+  --display:#6fad8f;
+  --botao-igual:#ff2200;
+  --case:#656565;
+  --botoes:#808080;
+  --bacground:hsl(0, 0%, 100%);
+  --fonte:white;
+  --fonte-display:#1f2e26;
+  --box-shadow: #aaa;
+  --operadores:#303030;
+}
+
+.modoEscuro{
+  --display:#6fad8f;
+  --botao-igual:#d21d01;
+  --case:#28233a;
+  --botoes:#414040;
+  --bacground:#4b485f;
+  --fonte:white;
+  --fonte-display:#1f2e26;
+  --box-shadow: #00000080;
+  --operadores:#303030;
+}
+
+body {
+  background-color: var(--bacground);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  
+}
+
+header{
+  display: flex;
+  justify-content:right;
+  width: 100%;
+}
+
+header button{
+  padding: 10px;
+  margin: 20px 20px 0px 0px;
+  border-radius: 50%;
+  background-color: var(--botoes);
+  border: none;
+  padding: 18px;
+}
+#trocarTema{
+  height: 50px;
+  width: 50px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 2s;
+}
+
+#trocarTema:hover{
+  transform: rotatez(360deg);
+  transition: 1s;
+}
+
+.trocarTema svg{
+  fill: var(--fonte);
+}
+
+.trocarTema svg:last-child{
+  display: none;
+}
+.modoEscuro .trocarTema svg:first-child{
+  display: none;
+}
+
+.modoEscuro .trocarTema svg:last-child{
+  display: block;
+}
+
+
+.calc-position{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15%;
+}
+
+.calculadora {
+  background-color: var(--case);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px var(--box-shadow);
+  width: 250px;
+  text-align: center;
+  transition: .9s;
+  border-style: outset;
+  border-color:  #0000004f;
+  border-width: 3px;
+}
+
+.calculadora h1{
+  color: var(--fonte);
+}
+
+.calculadora:hover{
+  transform: scale(120%);
+  transition: .7s;
+}
+
+#display {
+  width: 93%;
+  height: 40px;
+  font-family: "clock";
+  font-size: 35px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  text-align: right;
+  padding-right: 10px;
+  background-color: var(--display);
+  color: var(--fonte-display);
+  border-radius: 3px;
+  border-style: inset;
+  border-width: 3.5px;
+  border-color:  #00000080;
+}
+
+.operadores-top{
+  display: flex;
+  justify-content: space-between;
+}
+
+.operadores-lateral{
+ display: flex;
+  flex-direction: column;
+}
+
+.botoes{
+  display: flex;
+  flex-direction: row;
+}
+
+.operadores-lateral :last-child{
+  background-color: var(--botao-igual);
+  height: 113px;
+}
+
+.botoes button {
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  margin: 5px;
+  cursor: pointer;
+  background-color: var(--botoes);
+  color: var(--fonte);
+  border: none;
+  border-radius: 7px;
+  border-style: outset;
+  border-color:  #0000004f;
+  border-width: 3px;
+}
+
+.operadores-top button{
+  background-color: var(--operadores);
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  color: var(--fonte);
+  border-style: outset;
+  border-color:  #0000004f;
+  border-width: 3px;
+}
+
+.operadores-lateral button{
+ background-color: var(--operadores);
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  color: var(--fonte);
+  border-style: outset;
+  border-color:  #0000004f;
+  border-width: 3px;
+}
+
+.botoes button:active, .operadores-lateral button:active, .operadores-top button:active{
+ border-style: inset;
+  border-width: 3.5px;
+  border-color:  #0000004f;
+}
